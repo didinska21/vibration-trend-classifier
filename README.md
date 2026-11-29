@@ -1,14 +1,14 @@
 # Vibration Trend Classifier
 
-A small Python program that classifies an irregular vibration-amplitude series and estimates when a confirmed baseline change began.
+A compact, standard-library-only Python classifier for irregular vibration-amplitude readings. It reports one of `sustained_rise`, `step_stable`, `spike_recovery`, `no_change`, or `insufficient_data`, plus an estimated onset time when a confirmed change is present.
 
 ## How it works
 
-It works in log space, filters inactive floor readings and isolated glitches, then compares robust level and trend summaries across the series. It checks the minimum-history rules before reporting a change.
+It works in log space so relative amplitude changes are comparable across scales. It filters low inactive readings and isolated glitches, compares levels on either side of candidate departures, and distinguishes a persistent rise or step from a recovering spike. Minimum reading-count and time-span rules are applied before a change is reported.
 
 ## Run
 
-Place one JSON input file in `MAKEFUN_INPUT_DIR` (default `/input`) with `timestamps` and `values` arrays. Run `python3 main.py`; the result is written to the same stem in `MAKEFUN_OUTPUT_DIR` (default `/output`).
+Put a UTF-8 JSON file such as `/input/sample.in` in `MAKEFUN_INPUT_DIR` (default `/input`). It must contain equal-length `timestamps` and `values` arrays. Run `python3 main.py`; it writes `/output/sample.out` (or the corresponding configured output directory) with exactly `label` and `onset_time` keys. No dependencies beyond Python's standard library are required.
 
 ## Bounty
 
